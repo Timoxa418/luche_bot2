@@ -1,0 +1,21 @@
+[Unit]
+Description=LUCHE Telegram Bot
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/luche_bot
+EnvironmentFile=/home/ubuntu/luche_bot/.env
+ExecStart=/home/ubuntu/luche_bot/venv/bin/python main.py
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=luche_bot
+
+# Лимиты
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>LUCHE — Каталог</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+  <!-- ── Шапка ───────────────────────────────────────────── -->
+  <header class="header">
+    <div class="header__logo">LUCHE</div>
+    <button class="header__cart-btn" id="cartBtn" onclick="showCart()">
+      🛒 <span class="cart-badge" id="cartCount">0</span>
+    </button>
+  </header>
+
+  <!-- ── Навигация по категориям ─────────────────────────── -->
+  <nav class="categories" id="categoriesNav">
+    <button class="cat-btn active" data-cat="">Все</button>
+  </nav>
+
+  <!-- ── Поиск ───────────────────────────────────────────── -->
+  <div class="search-wrap">
+    <input class="search-input" id="searchInput"
+           type="text" placeholder="🔍 Поиск товаров..."
+           oninput="filterProducts()" />
+  </div>
+
+  <!-- ────────────────────────────────────────────────────── -->
+  <!--  Экран: каталог                                        -->
+  <!-- ────────────────────────────────────────────────────── -->
+  <main id="screenCatalog" class="screen">
+    <div class="products-grid" id="productsGrid">
+      <!-- Скелетоны при загрузке -->
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+    </div>
+    <div class="empty-state" id="emptyState" style="display:none">
+      <div class="empty-icon">🛍️</div>
+      <p>Товары не найдены</p>
+    </div>
+  </main>
+
+  <!-- ────────────────────────────────────────────────────── -->
+  <!--  Экран: карточка товара                               -->
+  <!-- ────────────────────────────────────────────────────── -->
+  <main id="screenProduct" class="screen" style="display:none">
+    <button class="back-btn" onclick="showCatalog()">← Назад</button>
+    <div id="productDetail"></div>
+  </main>
+
+  <!-- ────────────────────────────────────────────────────── -->
+  <!--  Экран: корзина                                        -->
+  <!-- ────────────────────────────────────────────────────── -->
+  <main id="screenCart" class="screen" style="display:none">
+    <button class="back-btn" onclick="showCatalog()">← Назад</button>
+    <h2 class="screen-title">Корзина</h2>
+    <div id="cartItems"></div>
+    <div class="cart-total" id="cartTotal" style="display:none">
+      <div class="cart-total__row">
+        <span>Итого:</span>
+        <span class="cart-total__sum" id="cartTotalSum">0 ₽</span>
+      </div>
+      <button class="btn-primary btn-full" onclick="checkout()">
+        Оформить заказ
+      </button>
+      <button class="btn-secondary btn-full" onclick="clearCart()">
+        Очистить корзину
+      </button>
+    </div>
+    <div class="empty-state" id="cartEmpty" style="display:none">
+      <div class="empty-icon">🛒</div>
+      <p>Корзина пуста</p>
+      <button class="btn-primary" onclick="showCatalog()">Перейти в каталог</button>
+    </div>
+  </main>
+
+  <!-- ── Уведомление (toast) ─────────────────────────────── -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
